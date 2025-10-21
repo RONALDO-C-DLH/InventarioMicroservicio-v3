@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Inventario Microservicio - Semillas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección de requests para probar el microservicio de semillas. Utiliza la variable de entorno base_url para apuntar a la URL del servidor."
+  },
+  "item": [
+    {
+      "name": "Crear semilla",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/semillas",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "semillas"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"S999\",\n  \"nombre\": \"Ejemplo\",\n  \"precio\": 1000.0,\n  \"stock\": 10,\n  \"tipoSemilla\": \"Cereal\",\n  \"porcentajeGerminacion\": 90.0,\n  \"fechaIngreso\": \"2025-10-01T10:00:00\",\n  \"proveedorNit\": \"900000000\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Obtener semilla",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/semillas/S001",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "semillas", "S001"]
+        }
+      }
+    },
+    {
+      "name": "Actualizar semilla",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/semillas/S001",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "semillas", "S001"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"S001\",\n  \"nombre\": \"Maíz mejorado\",\n  \"precio\": 1250.0,\n  \"stock\": 60,\n  \"tipoSemilla\": \"Cereal\",\n  \"porcentajeGerminacion\": 93.0,\n  \"fechaIngreso\": \"2025-10-01T11:00:00\",\n  \"proveedorNit\": \"900123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Eliminar semilla",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/v1/semillas/S999",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "semillas", "S999"]
+        }
+      }
+    },
+    {
+      "name": "Listar semillas con filtros",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/semillas?tipo=Cereal&germinacionMin=85&desde=2025-09-01T00:00:00&hasta=2025-12-31T23:59:59",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "semillas"],
+          "query": [
+            {"key": "tipo", "value": "Cereal"},
+            {"key": "germinacionMin", "value": "85"},
+            {"key": "desde", "value": "2025-09-01T00:00:00"},
+            {"key": "hasta", "value": "2025-12-31T23:59:59"}
+          ]
+        }
+      }
+    }
+  ]
+}
